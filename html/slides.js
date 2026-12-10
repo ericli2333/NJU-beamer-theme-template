@@ -1,5 +1,6 @@
 (() => {
-  const slides = [...document.querySelectorAll("#deck > .slide[id]")];
+  const deck = document.querySelector("#deck");
+  const slides = [...deck.querySelectorAll(":scope > .slide[id]")];
   if (!slides.length) return;
 
   const controls = document.querySelector(".controls");
@@ -13,6 +14,12 @@
   let index = 0;
   let lastChapter;
   let list;
+  const editableTargets = "input, select, textarea, [contenteditable], [data-no-advance]";
+  const clickControls = "a, area, button, summary, [role=button], [role=link], audio[controls], video[controls], " +
+    editableTargets;
+  let wheelDistance = 0;
+  let wheelIdleTimer;
+  let wheelAdvanced = false;
 
   const outlineLinks = slides.map((slide, position) => {
     const group = slide.dataset.chapter;
@@ -68,6 +75,33 @@
 
   previous.addEventListener("click", () => go(index - 1));
   next.addEventListener("click", () => go(index + 1));
+  deck.addEventListener("click", (event) => {
+    if (outline.open || event.defaultPrevented || event.button !== 0 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !event.target.closest(".slide") || event.target.closest(clickControls) ||
+        window.getSelection()?.isCollapsed === false) return;
+    go(index + 1);
+  });
+  document.addEventListener("wheel", (event) => {
+    const { deltaX, deltaY, deltaMode } = event;
+    if (outline.open || event.defaultPrevented || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey || !deltaY || Math.abs(deltaX) > Math.abs(deltaY) ||
+        event.target.closest?.(editableTargets)) return;
+    event.preventDefault();
+    // Wait for an idle gap before accepting another wheel or trackpad gesture.
+    clearTimeout(wheelIdleTimer);
+    wheelIdleTimer = setTimeout(() => {
+      wheelDistance = 0;
+      wheelAdvanced = false;
+    }, 180);
+    if (wheelAdvanced) return;
+    const scale = deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 :
+      deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
+    wheelDistance += deltaY * scale;
+    if (Math.abs(wheelDistance) < 24) return;
+    wheelAdvanced = true;
+    go(index + Math.sign(wheelDistance));
+  }, { passive: false });
   outlineButton.hidden = !outline.showModal;
   outlineButton.addEventListener("click", () => outline.showModal());
   fullscreen.hidden = !document.fullscreenEnabled;
@@ -88,11 +122,11 @@
   document.addEventListener("keydown", (event) => {
     if (outline.open || event.defaultPrevented || event.altKey || event.ctrlKey ||
         event.metaKey || event.shiftKey ||
-        event.target.closest("input, textarea, select, [contenteditable]")) return;
+        event.target.closest?.(editableTargets)) return;
     if (event.key === " " && event.target.closest("a, button")) return;
     switch (event.key) {
-      case "ArrowLeft": case "PageUp": go(index - 1); break;
-      case "ArrowRight": case "PageDown": case " ": go(index + 1); break;
+      case "ArrowLeft": case "ArrowUp": case "PageUp": go(index - 1); break;
+      case "ArrowRight": case "ArrowDown": case "PageDown": case " ": go(index + 1); break;
       case "Home": go(0); break;
       case "End": go(slides.length - 1); break;
       case "o": case "O": if (outline.showModal) outline.showModal(); break;

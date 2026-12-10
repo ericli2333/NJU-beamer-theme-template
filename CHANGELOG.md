@@ -1,5 +1,14 @@
 # Changelog
 
+## [v0.4.1] - 2026-12-10
+
+### Fixed
+
+- HTML slides advance with a click on the slide body, the Up and Down
+  arrow keys, or a vertical mouse-wheel or trackpad gesture.
+- Continuous wheel events move one slide per gesture. Links, text
+  selection, and controls retain their usual behavior.
+
 ## [v0.4.0] - 2026-12-10
 
 ### Added

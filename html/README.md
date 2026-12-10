@@ -27,6 +27,11 @@ Pandoc converts the formulas to native MathML at build time.
 
 ## Present
 
-Use the arrow keys or Page Up and Page Down to advance. Press `O` for contents
-and `F` for full screen. A slide URL fragment opens that slide directly.
-Browser printing expands all slides into a 16:9 document.
+Click the slide body, press Down or Right, or scroll down to advance. Press Up
+or Left or scroll up to return. A continuous mouse-wheel or trackpad gesture
+moves one slide. Links, text selection, and controls keep their usual behavior.
+Use `data-no-advance` on custom controls to reserve their navigation gestures.
+
+Press `O` for contents and `F` for full screen. Page Up and Page Down also
+navigate. A slide URL fragment opens that slide directly. Browser printing
+expands all slides into a 16:9 document.
