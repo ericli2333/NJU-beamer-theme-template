@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <style>
+$styles
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-label="$title">
+$slides
+  </main>
+  <nav class="controls" hidden aria-label="Presentation controls">
+    <button type="button" id="outline-button" aria-haspopup="dialog" aria-keyshortcuts="O">Contents</button>
+    <button type="button" id="fullscreen" aria-label="Enter full screen" aria-keyshortcuts="F">Full screen</button>
+    <div class="pager">
+      <button type="button" id="previous" aria-label="Previous slide">&larr;</button>
+      <output id="page" class="screen-reader-only" aria-live="polite"></output>
+      <button type="button" id="next" aria-label="Next slide">&rarr;</button>
+    </div>
+  </nav>
+  <dialog id="outline" aria-labelledby="outline-title">
+    <form method="dialog" class="dialog-heading">
+      <h2 id="outline-title">Contents</h2>
+      <button type="submit">Close</button>
+    </form>
+    <div id="outline-links"></div>
+  </dialog>
+  <script>
+$script
+  </script>
+</body>
+</html>

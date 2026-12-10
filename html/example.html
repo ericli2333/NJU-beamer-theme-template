@@ -1,0 +1,38 @@
+<section class="slide cover" id="opening">
+  <div class="cover-rule" aria-hidden="true"></div>
+  <h1>NJU HTML Presentation</h1>
+  <p class="affiliation">Nanjing University</p>
+</section>
+
+<section class="slide divider" id="section" data-chapter="Research update">
+  <div class="cover-rule" aria-hidden="true"></div>
+  <h2>Research update</h2>
+  <ul class="section-links">
+    <li><a href="#design">Evaluation design</a></li>
+    <li><a href="#metric">Paired evaluation metric</a></li>
+  </ul>
+</section>
+
+<section class="slide roomy" id="design" data-chapter="Research update">
+  <header class="slide-heading"><h2>Evaluation design</h2></header>
+  <div class="cols">
+    <article class="card">
+      <h3>Reference</h3>
+      <p>Record a baseline measurement for each instance.</p>
+    </article>
+    <article class="card">
+      <h3>Candidate</h3>
+      <p>Evaluate the candidate on the same instances at the same cutoff.</p>
+    </article>
+  </div>
+</section>
+
+<section class="slide" id="metric" data-chapter="Research update">
+  <header class="slide-heading"><h2>Paired evaluation metric</h2></header>
+  <p>Let \(r_i\) be the reference and \(c_i\) the candidate objective on instance \(i\).</p>
+  <div class="callout">
+    \[
+      \overline{d} = \frac{1}{n}\sum_{i=1}^{n}(c_i-r_i)
+    \]
+  </div>
+</section>

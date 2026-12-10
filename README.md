@@ -1,8 +1,16 @@
 # NJU Presentation Theme
 
-This is a beamer template for Nanjing University (NJU) presentation. It is adapted from the unofficial FSU Beamerposter & Presentation Theme by Rafiq Islam.
+This repository contains Beamer and HTML presentation templates for Nanjing University (NJU). The Beamer theme is adapted from the unofficial FSU Beamerposter & Presentation Theme by Rafiq Islam.
 
 original repository: [FSU Beamer](https://github.com/mrislambd/FSU-math-poster-template)
+
+## HTML Presentation Mode (v0.4.0)
+
+The HTML template uses a fixed 16:9 canvas, the NJU palette and crest, and a
+progress footer. It supports offline viewing, keyboard navigation, fullscreen
+presentation, print export, and TeX math through MathML.
+
+See the [HTML demo](html/demo.html) and the [build and authoring guide](html/README.md).
 
 ## Changes Made
 - Added NJUPurple color and adjusted background and text colors accordingly.
